@@ -1,10 +1,6 @@
 # APEN
 
-A small Python/NumPy prototype for time-causal residual memory: store observed residuals and use nearby historical contexts to correct an external prediction.
-
-## Quick start
-
-From a fresh checkout, in a virtual environment:
+This prototype stores errors from past predictions and retrieves similar errors to correct later predictions. It only uses information that was already available at the time of prediction.
 
 ```bash
 python -m pip install -e '.[dev]'
@@ -12,13 +8,8 @@ python -m examples.residual_memory_demo
 python -m pytest -q -W error tests/
 ```
 
-Expected demonstration: the first prediction uses no memory, later predictions use only earlier observations, and a same-tick query after ingestion is rejected.
+Start with [memory.py](apen_event_residual/memory.py) and [causal_memory_v2.py](apen_event_residual/causal_memory_v2.py). The [example](examples/residual_memory_demo.py) shows how the memory behaves on a small chronological stream.
 
-## Explore the code
+This is a standalone NumPy prototype, not the full historical PDE forecasting model.
 
-- [Residual weighting and retrieval](apen_event_residual/memory.py)
-- [Chronological V2 memory](apen_event_residual/causal_memory_v2.py)
-- [Runnable example](examples/residual_memory_demo.py)
-- [Source history and test receipt](COMPUTATIONAL_GUIDE.md)
-
-**Status:** [46 tests and 146 subtests passed](https://github.com/build-the-future-11/APEN/actions/runs/48758175565). This is the prospective engineering prototype, not a complete reproduction of the original PDE forecasting project. [Research status](RESEARCH_STATE.md) · [Full project reference](PROJECT_REFERENCE.md)
+[Tests and development history](COMPUTATIONAL_GUIDE.md) · [Research notes](RESEARCH_STATE.md) · [Detailed documentation](PROJECT_REFERENCE.md)
