@@ -1,5 +1,7 @@
 # APEN
 
+[Computational overview and recorded source provenance](COMPUTATIONAL_GUIDE.md)
+
 APEN is a research line investigating episodic/spatial residual correction for forecasting systems.
 
 ## Current repository state

@@ -1,5 +1,10 @@
-"""Prospective APEN successor engineering prototype, separate from closed v2; no evidence of efficacy."""
+"""Prospective residual-memory prototype; not the historical PDE forecaster.
 
-from .memory import EpisodicResidualMemory, Correction
+Use EpisodicResidualMemoryV2 for forward-only chronological streams.
+EpisodicResidualMemory remains available for the historical comparison.
+"""
 
-__all__ = ['EpisodicResidualMemory', 'Correction']
+from .causal_memory_v2 import EpisodicResidualMemoryV2
+from .memory import Correction, EpisodicResidualMemory
+
+__all__ = ["Correction", "EpisodicResidualMemory", "EpisodicResidualMemoryV2"]
