@@ -24,6 +24,6 @@ Bounded nearest-context correction of an external baseline, implemented in Pytho
 The public prototype is not the full original PDE forecasting implementation. Historical negative APEN outcomes remain separate; do not cite the prototype as a reproduction or trained neural architecture.
 
 ## Maintenance verification (2026-12-11)
-Python 3.12.16 / NumPy 2.3.5: 31 chronological/numerical unittest cases, 5 exact-weight unittest cases, and 1 new package API case passed. The nine pytest-only legacy checks were not run locally because pytest was unavailable.
+Python 3.12.16 / NumPy 2.3.5: 31 chronological/numerical unittest cases, 5 exact-weight unittest cases, and 1 new package API case passed. The nine pytest-only legacy checks were not run locally because pytest was unavailable. The subsequent [exact-head GitHub Actions run](https://github.com/build-the-future-11/APEN/actions/runs/48758175565) executed the full suite under Python 3.11: **46 tests and 146 subtests passed** with warnings treated as errors. PR #12 was then merged.
 
 This navigation document and any new maintenance changes dated 2026-12-11 were prepared with AI assistance. They are not evidence of pre-existing human programming contributions; the pinned source history above can be inspected independently.
