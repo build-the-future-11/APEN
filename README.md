@@ -18,4 +18,14 @@ The [example](examples/residual_memory_demo.py) keeps the baseline at 10. At the
 
 The final ordering warning is intentional. The demo tries to predict again after recording the outcome for that same step. The [chronological guard](apen_event_residual/causal_memory_v2.py) rejects the request to prevent leakage.
 
+## Trace the ordering rule
+
+| Step | Baseline | Eligible entries | Prediction |
+| --- | ---: | ---: | ---: |
+| 0 | 10 | 0 | 10 |
+| 1 | 10 | 1 | 12 |
+| 2 | 10 | 2 | 12 |
+
+At step 2, two entries are eligible but the example sets `top_k=1`, so only one contributes. To see why timing matters, compare the checks in [observe and predict](apen_event_residual/causal_memory_v2.py#L33-L52). A second prediction at step 2 after observing its outcome would use a different memory state.
+
 [Residual retrieval](apen_event_residual/memory.py) · [Tests and development history](COMPUTATIONAL_GUIDE.md) · [Research notes](RESEARCH_STATE.md) · [Detailed documentation](PROJECT_REFERENCE.md)
